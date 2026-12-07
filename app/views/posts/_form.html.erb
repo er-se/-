@@ -1,0 +1,24 @@
+<%= form_with(model: post) do |f| %>
+  <% if post.errors.any? %>
+    <div class="alert alert-danger">
+      <h5>Ошибки:</h5>
+      <ul class="mb-0">
+        <% post.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :title, "Заголовок", class: "form-label text-white" %>
+    <%= f.text_field :title, class: "form-control", style: "border-radius: 15px !important; background-color: rgba(255, 255, 255, 0.4) !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #333 !important; padding: 12px 15px !important;" %>
+  </div>
+  <div class="mb-3">
+    <%= f.label :body, "Текст", class: "form-label text-white" %>
+    <%= f.text_area :body, rows: 8, class: "form-control", style: "border-radius: 15px !important; background-color: rgba(255, 255, 255, 0.4) !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #333 !important; padding: 12px 15px !important;" %>
+  </div>
+  <div>
+    <%= f.submit "Сохранить", class: "btn btn-success" %>
+  </div>
+<% end %>

@@ -1,0 +1,138 @@
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.navbar {
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+  color: white !important;
+  font-weight: bold;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.navbar .nav-link {
+  color: white !important;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+  color: #ddd !important;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+}
+
+main a, .card-body a {
+  display: inline-block;
+  text-decoration: none !important;
+  color: white !important;
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 8px 20px;
+  margin: 5px 0;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+main a:hover {
+  background-color: rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: white;
+}
+
+.card h2 a {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #333 !important;
+  font-weight: bold;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.card h2 a:hover {
+  color: #667eea !important;
+}
+
+.navbar .btn-light {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  color: #333;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.navbar .btn-light:hover {
+  background-color: white;
+}
+
+.btn-success {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+  border-radius: 20px;
+  padding: 8px 24px;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
+}
+
+.btn-success:hover {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  color: white !important;
+}
+
+/* Жестко перебиваем стили Bootstrap для полей ввода */
+.form-control {
+  border-radius: 15px !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  padding: 12px 15px !important;
+  background-color: rgba(255, 255, 255, 0.4) !important;
+  color: #333 !important;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: #667eea !important;
+  box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25) !important;
+}
+
+.footer {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  width: 100%;
+}
+
+.btn-outline-danger {
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-weight: 600;
+  border-color: rgba(220, 53, 69, 0.5) !important;
+  color: #dc3545 !important;
+}
+.btn-outline-danger:hover {
+  background-color: #dc3545 !important;
+  color: white !important;
+}

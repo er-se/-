@@ -1,0 +1,17 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h1 class="card-title"><%= @post.title %></h1>
+      <p class="text-muted small mb-3">Автор: <%= @post.user.email %> | <%= @post.created_at.strftime("%d.%m.%Y %H:%M") %></p>
+      <p class="card-text fs-5"><%= @post.body %></p>
+      <hr>
+      <div class="d-flex align-items-center gap-2">
+        <% if logged_in? && @post.user == current_user %>
+          <%= link_to "Редактировать", edit_post_path(@post), class: "btn btn-outline-primary" %>
+          <%= button_to "Удалить", post_path(@post), method: :delete, class: "btn btn-outline-danger", form: { class: "d-inline-block m-0", data: { turbo_confirm: "Вы уверены?" } } %>
+        <% end %>
+        <%= link_to "Назад", posts_path, class: "btn btn-outline-secondary" %>
+      </div>
+    </div>
+  </div>
+</div>

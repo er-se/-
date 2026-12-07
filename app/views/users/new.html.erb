@@ -1,0 +1,28 @@
+<h1>Регистрация</h1>
+<%= form_with model: @user, url: signup_path do |f| %>
+  <% if @user.errors.any? %>
+    <div class="alert alert-danger mt-3 mb-3">
+      <%= @user.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+  
+  <div class="mb-3">
+    <label class="form-label text-white">Email:</label>
+    <%= f.email_field :email, class: "form-control", style: "border-radius: 15px !important; background-color: rgba(255, 255, 255, 0.4) !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #333 !important; padding: 12px 15px !important;" %>
+  </div>
+  
+  <div class="mb-3">
+    <label class="form-label text-white">Пароль:</label>
+    <%= f.password_field :password, class: "form-control", style: "border-radius: 15px !important; background-color: rgba(255, 255, 255, 0.4) !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #333 !important; padding: 12px 15px !important;" %>
+  </div>
+  
+  <div class="mb-3">
+    <label class="form-label text-white">Подтверждение:</label>
+    <%= f.password_field :password_confirmation, class: "form-control", style: "border-radius: 15px !important; background-color: rgba(255, 255, 255, 0.4) !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #333 !important; padding: 12px 15px !important;" %>
+  </div>
+  
+  <div>
+    <%= f.submit "Зарегистрироваться", class: "btn btn-success" %>
+  </div>
+<% end %>
+<p class="mt-3"><%= link_to "Уже есть аккаунт? Войти", login_path %></p>
