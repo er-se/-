@@ -136,3 +136,120 @@ main a:hover {
   background-color: #dc3545 !important;
   color: white !important;
 }
+
+.container {
+  max-width: 1200px !important;
+}
+
+@media (min-width: 992px) {
+  .col-md-8 {
+    padding-right: 30px;
+  }
+  .col-md-4 {
+    padding-left: 30px;
+  }
+}
+
+.side-strip {
+  position: fixed;
+  top: 56px;
+  bottom: 56px;
+  width: 4cm;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-strip.left {
+  left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.side-strip.right {
+  right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.side-strip img {
+  width: 100%;
+  height: 33.33%;
+  object-fit: cover;
+  opacity: 0.85;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.side-strip img:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 1200px) {
+  .side-strip {
+    display: none;
+  }
+}
+
+input[type="file"] {
+  color: white !important;
+}
+
+input[type="file"]::-webkit-file-upload-button {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  color: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 20px !important;
+  padding: 8px 20px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+input[type="file"]::file-selector-button {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  color: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 20px !important;
+  padding: 8px 20px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.side-strip {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100vh !important;
+  width: 4cm !important;
+  z-index: 100 !important;
+  overflow: hidden !important;
+}
+
+.side-strip img {
+  width: 100% !important;
+  height: 33.333% !important;
+  object-fit: cover !important;
+  display: block !important;
+  opacity: 0.85 !important;
+}
+
+.navbar {
+  z-index: 200 !important;
+}
+
+.footer {
+  z-index: 200 !important;
+  position: relative;
+}

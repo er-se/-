@@ -1,18 +1,89 @@
 <div class="container mt-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h1>Все посты</h1>
-    <% if logged_in? %>
-      <%= link_to "Создать пост", new_post_path, class: "btn btn-primary" %>
-    <% end %>
-  </div>
+  <div class="row">
+    <div class="col-md-8">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-white">Объявления кафедры</h1>
+        <% if can_create_posts? %>
+          <%= link_to "Создать объявление", new_post_path, class: "btn btn-primary" %>
+        <% end %>
+      </div>
 
-  <% @posts.each do |post| %>
-    <div class="card mb-3 shadow-sm">
-      <div class="card-body">
-        <h2 class="card-title h4"><%= link_to post.title, post_path(post), class: "text-decoration-none text-dark" %></h2>
-        <p class="card-text text-muted"><%= truncate(post.body, length: 150) %></p>
-        <small class="text-secondary">Автор: <%= post.user.email %> | <%= post.created_at.strftime("%d.%m.%Y") %></small>
+      <div class="mb-3 d-flex flex-wrap gap-2">
+        <%= link_to "Все", posts_path, class: "btn btn-sm btn-outline-light" %>
+        <%= link_to "Актуальные", posts_path(status: "active"), class: "btn btn-sm btn-outline-light" %>
+        <%= link_to "Закрытые", posts_path(status: "closed"), class: "btn btn-sm btn-outline-light" %>
+        <%= link_to "Аудитория", posts_path(category: "auditorium"), class: "btn btn-sm btn-outline-light" %>
+        <%= link_to "Лабораторная", posts_path(category: "lab"), class: "btn btn-sm btn-outline-light" %>
+        <%= link_to "Практика", posts_path(category: "practice"), class: "btn btn-sm btn-outline-light" %>
+        <%= link_to "Наука", posts_path(category: "science"), class: "btn btn-sm btn-outline-light" %>
+        <%= link_to "Другое", posts_path(category: "other"), class: "btn btn-sm btn-outline-light" %>
+      </div>
+
+      <%= form_with url: posts_path, method: :get, local: true, class: "mb-4" do |f| %>
+        <div class="input-group">
+          <%= f.text_field :q, value: params[:q], placeholder: "Поиск по заголовку...", class: "form-control" %>
+          <%= f.submit "Найти", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+
+      <% @posts.each do |post| %>
+        <div class="card mb-3 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <h2 class="card-title h4"><%= link_to post.title, post_path(post), class: "text-decoration-none text-dark" %></h2>
+              <span class="badge <%= post.status == "active" ? "bg-success" : "bg-secondary" %>">
+                <%= post.status == "active" ? "Актуально" : "Закрыто" %>
+              </span>
+            </div>
+            <p class="card-text text-muted"><%= truncate(post.body, length: 150) %></p>
+            <small class="text-secondary">Категория: <%= category_name(post.category) %> | Автор: <%= post.user.first_name %> <%= post.user.last_name %> (<%= status_name(post.user.status) %>) | <%= post.created_at.strftime("%d.%m.%Y") %></small>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">О портале</h5>
+          <p class="card-text small text-muted">Учебный портал кафедры АСУ. Публикация объявлений доступна преподавателям и лаборантам.</p>
+        </div>
+      </div>
+
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Расписание</h5>
+          <% if logged_in? %>
+            <p class="card-text small text-muted">Актуальное расписание занятий кафедры.</p>
+            <%= link_to "Открыть расписание", schedule_path, class: "btn btn-sm btn-primary" %>
+          <% else %>
+            <p class="card-text small text-muted">Доступно после входа в систему.</p>
+            <%= link_to "Войти", login_path, class: "btn btn-sm btn-outline-secondary" %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Контакты кафедры</h5>
+          <p class="small mb-1"><strong>Аудитория:</strong> 312</p>
+          <p class="small mb-1"><strong>Телефон:</strong> +7 (000) 000-00-00</p>
+          <p class="small mb-1"><strong>Email:</strong> kafedra@example.ru</p>
+          <p class="small mb-0"><strong>Часы работы:</strong> пн–пт, 09:00–18:00</p>
+        </div>
+      </div>
+
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Статистика</h5>
+          <p class="mb-1 small">Всего объявлений: <strong><%= Post.count %></strong></p>
+          <p class="mb-1 small">Актуальных: <strong><%= Post.where(status: "active").count %></strong></p>
+          <p class="mb-1 small">Аудитории: <strong><%= Post.where(category: "auditorium").count %></strong></p>
+          <p class="mb-1 small">Лабораторные: <strong><%= Post.where(category: "lab").count %></strong></p>
+          <p class="mb-1 small">Практика: <strong><%= Post.where(category: "practice").count %></strong></p>
+          <p class="mb-1 small">Наука: <strong><%= Post.where(category: "science").count %></strong></p>
+        </div>
       </div>
     </div>
-  <% end %>
+  </div>
 </div>

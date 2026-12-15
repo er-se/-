@@ -1,16 +1,5 @@
 ru:
   activerecord:
-    models:
-      post: "Пост"
-      user: "Пользователь"
-    attributes:
-      post:
-        title: "Заголовок"
-        body: "Текст"
-      user:
-        email: "Email"
-        password: "Пароль"
-        password_confirmation: "Подтверждение пароля"
     errors:
       models:
         post:
@@ -21,3 +10,16 @@ ru:
             body:
               blank: "не может быть пустым"
               too_short: "слишком короткий (минимум %{count} символов)"
+            category:
+              blank: "не может быть пустым"
+        user:
+          attributes:
+            email:
+              blank: "не может быть пустым"
+              taken: "уже занят"
+            first_name:
+              blank: "не может быть пустым"
+            last_name:
+              blank: "не может быть пустым"
+            status:
+              blank: "не может быть пустым"

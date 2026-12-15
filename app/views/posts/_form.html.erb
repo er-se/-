@@ -1,4 +1,4 @@
-<%= form_with(model: post) do |f| %>
+<%= form_with(model: post, local: true) do |f| %>
   <% if post.errors.any? %>
     <div class="alert alert-danger">
       <h5>Ошибки:</h5>
@@ -11,13 +11,25 @@
   <% end %>
 
   <div class="mb-3">
+    <%= f.label :category, "Категория", class: "form-label text-white" %>
+    <%= f.select :category, options_for_select([["Аудитория", "auditorium"], ["Лабораторная", "lab"], ["Практика", "practice"], ["Наука", "science"], ["Другое", "other"]], post.category), {}, class: "form-control", style: "border-radius: 15px !important; background-color: rgba(255, 255, 255, 0.4) !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #333 !important; padding: 12px 15px !important;" %>
+  </div>
+
+  <div class="mb-3">
     <%= f.label :title, "Заголовок", class: "form-label text-white" %>
     <%= f.text_field :title, class: "form-control", style: "border-radius: 15px !important; background-color: rgba(255, 255, 255, 0.4) !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #333 !important; padding: 12px 15px !important;" %>
   </div>
+
   <div class="mb-3">
-    <%= f.label :body, "Текст", class: "form-label text-white" %>
+    <%= f.label :body, "Описание", class: "form-label text-white" %>
     <%= f.text_area :body, rows: 8, class: "form-control", style: "border-radius: 15px !important; background-color: rgba(255, 255, 255, 0.4) !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #333 !important; padding: 12px 15px !important;" %>
   </div>
+
+  <div class="mb-3">
+    <%= f.label :image, "Изображение (необязательно)", class: "form-label text-white" %>
+    <%= f.file_field :image, class: "form-control", style: "border-radius: 15px !important; background-color: rgba(255, 255, 255, 0.4) !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; padding: 12px 15px !important;" %>
+  </div>
+
   <div>
     <%= f.submit "Сохранить", class: "btn btn-success" %>
   </div>

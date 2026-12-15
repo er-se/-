@@ -4,13 +4,17 @@ Rails.application.routes.draw do
   get 'login', to: 'sessions#new'
   post 'login', to: 'sessions#create'
   delete 'logout', to: 'sessions#destroy'
-  
-  root "posts#index"
-  get "/posts", to: "posts#index"
-  get "/posts/new", to: "posts#new", as: :new_post
-  post "/posts", to: "posts#create"
-  get "/posts/:id", to: "posts#show", as: :post
-  get "/posts/:id/edit", to: "posts#edit", as: :edit_post
-  patch "/posts/:id", to: "posts#update"
-  delete "/posts/:id", to: "posts#destroy"
+  get 'schedule', to: 'schedule#index'
+  get 'my_posts', to: 'posts#my_posts'
+  get '/notifications', to: 'notifications#index', as: :notifications
+  post '/notifications/:id/read', to: 'notifications#mark_as_read', as: :mark_notification_read
+
+  resources :posts do
+    resources :comments, only: [:create, :destroy]
+    member do
+      patch :toggle_status
+    end
+  end
+
+  root 'posts#index'
 end
